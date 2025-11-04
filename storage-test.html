@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage Capacity Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+        }
+        .result-box {
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #8BC34A;
+        }
+        .warning-box {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #FF9800;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #5568d3;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Clinic Management System - Storage Capacity Analysis</h1>
+        
+        <div class="info-box">
+            <h3>🔍 Testing localStorage Capacity</h3>
+            <p>This tool will analyze your browser's localStorage capacity and estimate how many user records you can store.</p>
+        </div>
+
+        <button class="btn" onclick="testStorageCapacity()">Test Storage Capacity</button>
+        <button class="btn" onclick="checkCurrentData()">Check Current Data</button>
+        <button class="btn" onclick="estimateCapacity()">Estimate User Capacity</button>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        function testStorageCapacity() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<h2>Testing Storage Capacity...</h2>';
+            
+            try {
+                // Test localStorage capacity
+                let total = 0;
+                const testKey = 'test_capacity_';
+                let count = 0;
+                
+                try {
+                    // Try to store data incrementally
+                    const testData = 'x'.repeat(1024); // 1KB chunks
+                    while (count < 10000) {
+                        localStorage.setItem(testKey + count, testData);
+                        total += 1024;
+                        count++;
+                    }
+                } catch (e) {
+                    // Storage limit reached
+                }
+                
+                // Clean up test data
+                for (let i = 0; i < count; i++) {
+                    localStorage.removeItem(testKey + i);
+                }
+
+                // Calculate available space
+                let used = 0;
+                for (let key in localStorage) {
+                    if (localStorage.hasOwnProperty(key)) {
+                        used += localStorage[key].length + key.length;
+                    }
+                }
+
+                const estimatedCapacity = total || 5 * 1024 * 1024; // Default to 5MB
+                const available = estimatedCapacity - used;
+
+                resultsDiv.innerHTML = `
+                    <div class="result-box">
+                        <h3>✅ Storage Test Results</h3>
+                        <p><strong>Tested Storage:</strong> ${formatBytes(total)}</p>
+                        <p><strong>Currently Used:</strong> ${formatBytes(used)}</p>
+                        <p><strong>Estimated Available:</strong> ${formatBytes(available)}</p>
+                        <p><strong>Storage Limit:</strong> Typically 5-10 MB per domain (browser dependent)</p>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${(used / estimatedCapacity * 100).toFixed(1)}%">
+                                ${(used / estimatedCapacity * 100).toFixed(1)}% Used
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="warning-box"><strong>Error:</strong> ${error.message}</div>`;
+            }
+        }
+
+        function checkCurrentData() {
+            const resultsDiv = document.getElementById('results');
+            const dataTypes = {
+                'users': 'Registered Users',
+                'doctorsAdmin': 'Admin-Added Doctors',
+                'patientRecords': 'Patient Records',
+                'employees': 'Employees',
+                'appointmentsAdmin': 'Appointments',
+                'adminInvoices': 'Invoices',
+                'adminPrescriptions': 'Prescriptions',
+                'incomes': 'Income Records',
+                'expenses': 'Expense Records',
+                'services': 'Services'
+            };
+
+            let html = '<h2>📋 Current Data Storage</h2><table><tr><th>Data Type</th><th>Records</th><th>Size</th></tr>';
+            let totalSize = 0;
+            let totalRecords = 0;
+
+            for (const [key, label] of Object.entries(dataTypes)) {
+                try {
+                    const data = localStorage.getItem(key);
+                    if (data) {
+                        const parsed = JSON.parse(data);
+                        const size = new Blob([data]).size;
+                        totalSize += size;
+                        totalRecords += Array.isArray(parsed) ? parsed.length : 1;
+                        html += `<tr>
+                            <td>${label}</td>
+                            <td>${Array.isArray(parsed) ? parsed.length : 'N/A'}</td>
+                            <td>${formatBytes(size)}</td>
+                        </tr>`;
+                    } else {
+                        html += `<tr><td>${label}</td><td>0</td><td>0 Bytes</td></tr>`;
+                    }
+                } catch (e) {
+                    html += `<tr><td>${label}</td><td>Error</td><td>N/A</td></tr>`;
+                }
+            }
+
+            html += `<tr style="background:#f0f0f0;font-weight:bold;">
+                <td>Total</td>
+                <td>${totalRecords}</td>
+                <td>${formatBytes(totalSize)}</td>
+            </tr></table>`;
+
+            resultsDiv.innerHTML = html;
+        }
+
+        function estimateCapacity() {
+            const resultsDiv = document.getElementById('results');
+            
+            // Estimate average record sizes
+            const avgRecordSizes = {
+                user: 500,        // ~500 bytes per user
+                doctor: 800,      // ~800 bytes per doctor
+                patientRecord: 600, // ~600 bytes per patient record
+                employee: 700,    // ~700 bytes per employee
+                appointment: 400, // ~400 bytes per appointment
+                invoice: 1000,    // ~1000 bytes per invoice
+                prescription: 500, // ~500 bytes per prescription
+                income: 300,      // ~300 bytes per income record
+                expense: 300,     // ~300 bytes per expense record
+                service: 200      // ~200 bytes per service
+            };
+
+            // Estimate localStorage capacity (typically 5MB, but can be up to 10MB)
+            const storageCapacity = 5 * 1024 * 1024; // 5MB
+            
+            // Calculate current usage
+            let currentUsed = 0;
+            for (let key in localStorage) {
+                if (localStorage.hasOwnProperty(key)) {
+                    currentUsed += localStorage[key].length + key.length;
+                }
+            }
+
+            const available = storageCapacity - currentUsed;
+
+            // Estimate capacity for each data type
+            const estimates = {
+                'Users': Math.floor(available * 0.2 / avgRecordSizes.user),
+                'Doctors': Math.floor(available * 0.15 / avgRecordSizes.doctor),
+                'Patient Records': Math.floor(available * 0.2 / avgRecordSizes.patientRecord),
+                'Employees': Math.floor(available * 0.1 / avgRecordSizes.employee),
+                'Appointments': Math.floor(available * 0.15 / avgRecordSizes.appointment),
+                'Invoices': Math.floor(available * 0.1 / avgRecordSizes.invoice),
+                'Prescriptions': Math.floor(available * 0.05 / avgRecordSizes.prescription),
+                'Income Records': Math.floor(available * 0.025 / avgRecordSizes.income),
+                'Expense Records': Math.floor(available * 0.025 / avgRecordSizes.expense),
+                'Services': Math.floor(available * 0.005 / avgRecordSizes.service)
+            };
+
+            let html = `
+                <h2>📈 Estimated Storage Capacity</h2>
+                <div class="info-box">
+                    <p><strong>Storage Capacity:</strong> ~5-10 MB (browser dependent)</p>
+                    <p><strong>Currently Used:</strong> ${formatBytes(currentUsed)}</p>
+                    <p><strong>Available Space:</strong> ${formatBytes(available)}</p>
+                </div>
+                
+                <h3>Estimated Maximum Records (Based on Available Space)</h3>
+                <table>
+                    <tr><th>Data Type</th><th>Estimated Max Records</th><th>Notes</th></tr>
+            `;
+
+            for (const [type, count] of Object.entries(estimates)) {
+                html += `<tr>
+                    <td>${type}</td>
+                    <td>${count.toLocaleString()} records</td>
+                    <td>${count > 1000 ? '✅ Good capacity' : count > 100 ? '⚠️ Moderate capacity' : '❌ Limited capacity'}</td>
+                </tr>`;
+            }
+
+            html += `</table>
+                <div class="warning-box">
+                    <h3>⚠️ Important Notes:</h3>
+                    <ul>
+                        <li>These are <strong>estimates</strong> based on average record sizes</li>
+                        <li>Actual capacity depends on record complexity and browser</li>
+                        <li>If records have attachments/files, capacity will be significantly less</li>
+                        <li>Browser localStorage limits: Chrome/Firefox ~5-10MB, Safari ~5MB</li>
+                        <li>Data is stored per browser/domain - clearing browser data will delete all records</li>
+                        <li><strong>For production use, consider using a backend database</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="result-box">
+                    <h3>💡 Recommendations:</h3>
+                    <ul>
+                        <li><strong>Small Clinic (10-50 patients):</strong> localStorage is sufficient</li>
+                        <li><strong>Medium Clinic (50-500 patients):</strong> Monitor storage usage regularly</li>
+                        <li><strong>Large Clinic (500+ patients):</strong> Use backend database (MySQL, PostgreSQL, MongoDB)</li>
+                        <li>Consider implementing data export/backup functionality</li>
+                        <li>For file attachments, use cloud storage (AWS S3, Firebase Storage)</li>
+                    </ul>
+                </div>
+            `;
+
+            resultsDiv.innerHTML = html;
+        }
+
+        // Auto-run on load
+        window.onload = function() {
+            checkCurrentData();
+            setTimeout(estimateCapacity, 500);
+        };
+    </script>
+</body>
+</html>
+

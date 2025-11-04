@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Clinic - Modern Healthcare Management</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>MediCore Clinic</h1>
+                        <p>Advanced Healthcare</p>
+                    </div>
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+92 51-2818106</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@drasim.unicress.com</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="window.location.href='login.html'">
+                        Login
+                    </button>
+                </div>
+
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fas fa-check-circle"></i>
+                        Online Appointment System Active
+                    </div>
+                    <h1 class="hero-title">
+                        Welcome to 
+                        <span class="gradient-text">MediCore Clinic</span>
+                    </h1>
+                    <p class="hero-description">
+                        Experience world-class healthcare with our modern facilities, expert doctors, and patient-centered approach. Your health is our priority.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-large" onclick="window.location.href='appointment.html'">
+                            Book Appointment
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <button class="btn btn-outline btn-large">
+                            Learn More
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Emergency Care</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Specialties</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1000+</div>
+                            <div class="stat-label">Happy Patients</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-container">
+                        <img src="./static/drasim.jpg" alt="Modern Clinic Interior">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card stat-card-blue">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-number">1250</div>
+                    <div class="stat-title">Total Appointments</div>
+                    <div class="stat-description">All appointments scheduled through our system</div>
+                </div>
+
+                <div class="stat-card stat-card-green">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-number">24</div>
+                    <div class="stat-title">Today's Appointments</div>
+                    <div class="stat-description">Appointments scheduled for today</div>
+                </div>
+
+                <div class="stat-card stat-card-purple">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">1041</div>
+                    <div class="stat-title">Total Patients</div>
+                    <div class="stat-description">Registered patients in our system</div>
+                </div>
+
+                <div class="stat-card stat-card-orange">
+                    <div class="stat-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-title">Expert Doctors</div>
+                    <div class="stat-description">Qualified medical professionals</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Medical Services</h2>
+                <p class="section-description">
+                    Comprehensive healthcare services delivered by our team of experienced medical professionals
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="service-title">Cardiology</h3>
+                    <p class="service-description">Comprehensive heart care and cardiovascular treatments</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3 class="service-title">General Medicine</h3>
+                    <p class="service-description">Primary healthcare and preventive medicine services</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <h3 class="service-title">Emergency Care</h3>
+                    <p class="service-description">24/7 emergency medical services and urgent care</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Our Patients Say</h2>
+                <p class="section-description">Real experiences from our valued patients</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="" alt="Sarah Johnson" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4 class="testimonial-name">Sarah Johnson</h4>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Excellent service and very professional staff. The online booking system is so convenient!"
+                    </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&q=80" alt="Michael Chen" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4 class="testimonial-name">Michael Chen</h4>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Dr. Smith was amazing. The clinic is modern and clean. Highly recommended!"
+                    </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&q=80" alt="Emily Davis" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4 class="testimonial-name">Emily Davis</h4>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Great experience from booking to treatment. The staff is caring and professional."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h3>MediCore Clinic</h3>
+                    </div>
+                    <p class="footer-description">
+                        Providing exceptional healthcare services with modern facilities and expert medical professionals.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links" style=" color: #6b7280;">
+                        <li>General Medicine</li>
+                        <li>Cardiology</li>
+                        <li>Emergency Care</li>
+                        <li>Preventive Care</li>
+                    </ul>
+                </div>
+
+            
+<div class="footer-section">
+    <h4 class="footer-title">Contact Info</h4>
+    <div class="contact">
+        <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+92 51-2818106</span>
+        </div>
+        <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>info@drasim.unicress.com</span>
+        </div>
+        <!-- Address moved below -->
+        <div class="contact-item">
+            <i class="fas fa-map-marker-alt" ></i>
+            <span>office no:14 F-8 Markaz Islamabad</span>
+        </div>
+      <div class="map-card">
+  <!-- <h3>Find Us on Google Maps</h3> -->
+  <div class="map-container">
+    <iframe 
+       src="https://maps.google.com/maps?q=F-8%20Markaz%20Islamabad&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+      width="100%" 
+      height="100" 
+      frameborder="0" 
+      style="border:0; margin-top: 20px;" 
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+    </div>
+</div>
+
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 MediCore Clinic. All rights reserved.</p>
+                
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>
